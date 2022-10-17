@@ -44,5 +44,5 @@ jobs:
 
     - uses: actions/upload-artifact@v3
       with:
-        name: template.tar
+        name: sdk.tar
         path: ./output.tar
