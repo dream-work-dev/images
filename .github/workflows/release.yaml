@@ -27,5 +27,5 @@ jobs:
       contents: read
     steps:
       - uses: actions/checkout@v3
-      - uses: ./.github/actions/release
+      - uses: ./.github/actions/release-image
         with: ${{ matrix }}
