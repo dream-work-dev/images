@@ -1,7 +1,7 @@
 on:
   pull_request:
 jobs:
-  generate-matrix:
+  presubmit-matrix:
     runs-on: ubuntu-latest
     outputs:
       matrix: ${{ steps.generate-matrix.outputs.matrix }}
@@ -15,13 +15,20 @@ jobs:
       uses: ./.github/actions/generate-matrix
       with:
         modified-files: ${{ steps.files.outputs.all }}
-  build:
+        melange-mode: none
+  presubmit-build:
     runs-on: ubuntu-latest
-    needs: generate-matrix
+    needs: presubmit-matrix
     strategy:
       fail-fast: false
-      matrix: ${{ fromJson(needs.generate-matrix.outputs.matrix) }}
+      matrix: ${{ fromJson(needs.presubmit-matrix.outputs.matrix) }}
     steps:
       - uses: actions/checkout@v3
       - uses: ./.github/actions/build-image
         with: ${{ matrix }}
+  presubmit-roundup:
+    runs-on: ubuntu-latest
+    needs: presubmit-build
+    steps:
+      - run: |
+          echo "all matrix jobs completed"
