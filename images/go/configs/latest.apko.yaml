@@ -8,7 +8,7 @@ contents:
     - busybox
     - build-base
     - git
-    - go
+    - go-1.19
     - openssh
     - wolfi-baselayout
 
