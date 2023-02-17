@@ -7,6 +7,8 @@ contents:
     - ca-certificates-bundle
     - python3
     - py3-pip
+    - apk-tools
+    - bash
     - wolfi-baselayout
     - busybox
 
