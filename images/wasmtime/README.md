@@ -20,5 +20,5 @@ This image contains the `wasmtime` tool which can be used to compile or run wasm
 The image is available on `cgr.dev`:
 
 ```
-docker pull cgr.dev/chainguard/kubectl:latest
+docker pull cgr.dev/chainguard/wasmtime:latest
 ```
