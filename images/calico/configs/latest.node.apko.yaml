@@ -1,6 +1,7 @@
 contents:
   packages:
     - calico-node
+    - busybox
 
 accounts:
   groups:
